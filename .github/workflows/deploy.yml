@@ -20,7 +20,9 @@ jobs:
           cache: maven
 
       - name: Build jar
-        run: mvn clean package -DskipTests
+        run: |
+          chmod +x mvnw
+          ./mvnw clean package -DskipTests
 
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
@@ -41,7 +43,6 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            docker network create app-net 2>/dev/null || true
             docker pull ${{ secrets.DOCKERHUB_USERNAME }}/candle-studio-api:latest
             docker stop candle-studio-api || true
             docker rm candle-studio-api || true
@@ -49,8 +50,8 @@ jobs:
               -p 8080:8080 \
               -m 512m \
               -e JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75" \
-              -e SPRING_DATASOURCE_URL="jdbc:mysql://mysql:3306/candlestudiodb?allowPublicKeyRetrieval=true&useSSL=false" \
+              -e SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/candlestudiodb \
               -e SPRING_DATASOURCE_USERNAME=admin \
-              -e SPRING_DATASOURCE_PASSWORD='${{ secrets.DB_PASSWORD }}' \
+              -e SPRING_DATASOURCE_PASSWORD=${{ secrets.DB_PASSWORD }} \
               ${{ secrets.DOCKERHUB_USERNAME }}/candle-studio-api:latest
             docker image prune -f
