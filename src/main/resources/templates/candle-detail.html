@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Page 2: Candle Details | Artisan Candle Studio</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #faf6f0; color: #2c241e; max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        nav a { color: #7c4d2b; font-weight: 600; text-decoration: none; }
+        .grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 24px; }
+        @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+        .card { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); border: 1px solid #eadfce; }
+        .item { display: block; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #2c241e; border: 1px solid #eadfce; margin-bottom: 8px; }
+        .item.active { background: #7c4d2b; color: #fff; border-color: #7c4d2b; }
+        .preview-img { width: 100%; max-height: 300px; object-fit: cover; border-radius: 8px; margin-top: 12px; border: 1px solid #eadfce; }
+        .placeholder { height: 200px; display: flex; align-items: center; justify-content: center; background: #f4ece1; border-radius: 8px; color: #8c7662; margin-top: 12px; }
+        .badge { display: inline-block; background: #e6f4ea; color: #1e7e34; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+        .error { background: #fdecea; color: #b71c1c; padding: 12px; border-radius: 8px; margin-bottom: 16px; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <strong>🕯️ Artisan Candle Studio</strong>
+    <a href="/candles/new">+ Add Another Candle (Page 1)</a>
+</nav>
+
+<div th:if="${errorMessage}" class="error" th:text="${errorMessage}"></div>
+
+<div class="grid">
+    <!-- Left Column: Saved Candles List -->
+    <div class="card">
+        <h3>All Candles</h3>
+        <div th:if="${#lists.isEmpty(candles)}" style="color:#8c7662;">No candles added yet.</div>
+        <a th:each="c : ${candles}"
+           th:href="@{/candles(id=${c.id})}"
+           th:text="${'#' + c.id + ' - ' + c.title}"
+           th:classappend="${selectedCandle != null and selectedCandle.id == c.id} ? 'active' : ''"
+           class="item">
+        </a>
+    </div>
+
+    <!-- Right Column: Detailed View -->
+    <div class="card" th:if="${selectedCandle != null}">
+        <span class="badge" th:if="${submitted}">✓ Saved Just Now</span>
+        <h2 th:text="${selectedCandle.title}" style="margin-top:4px;">Candle Title</h2>
+
+        <img th:if="${selectedCandle.imageDataUrl != null}" th:src="${selectedCandle.imageDataUrl}" alt="Candle Image" class="preview-img">
+        <div th:if="${selectedCandle.imageDataUrl == null}" class="placeholder">No candle image uploaded</div>
+
+        <p style="margin-top: 16px; line-height: 1.6; color: #55483d;" th:text="${selectedCandle.description}">Description</p>
+    </div>
+</div>
+
+</body>
+</html>

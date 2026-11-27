@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Page 1: Add Candle | Artisan Candle Studio</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #faf6f0; color: #2c241e; max-width: 600px; margin: 40px auto; padding: 0 20px; }
+        nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        nav a { color: #7c4d2b; font-weight: 600; text-decoration: none; }
+        .card { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); border: 1px solid #eadfce; }
+        label { display: block; font-weight: 600; margin: 14px 0 6px; }
+        input[type="text"], textarea, input[type="file"] { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d4c4b0; border-radius: 8px; }
+        textarea { min-height: 100px; }
+        button { margin-top: 20px; width: 100%; padding: 12px; background: #7c4d2b; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; }
+        button:hover { background: #633c20; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <strong>🕯️ Artisan Candle Studio</strong>
+    <a href="/candles">View Saved Candles (Page 2) →</a>
+</nav>
+
+<div class="card">
+    <h2>Page 1: Enter Candle Details</h2>
+    <form method="POST" action="/candles/save" enctype="multipart/form-data">
+        <label for="candleTitle">Candle Name</label>
+        <input type="text" id="candleTitle" name="candleTitle" placeholder="e.g., Vanilla Bean & Amber" required>
+
+        <label for="candleDescription">Candle Description</label>
+        <textarea id="candleDescription" name="candleDescription" placeholder="Describe the scent notes and wax type..." required></textarea>
+
+        <label for="candleImage">Upload Candle Image</label>
+        <input type="file" id="candleImage" name="candleImage" accept="image/*">
+
+        <button type="submit">Save &amp; View Details</button>
+    </form>
+</div>
+
+</body>
+</html>
